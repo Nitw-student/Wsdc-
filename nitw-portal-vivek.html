@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NITW Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--m:#8B1A1A;--md:#5a1010;--g:#C8922A;--dp:#1a0808;--cr:#FDF6ED;--cr2:#F5E9D0;--w:#fff;--mu:#7a6050;--bd:#e2d0b8;--ok:#1e6b44;--wn:#b06000;--er:#b51c1c;--in:#1a4a8a;--sw:230px;--hh:64px;--r:10px;--rl:14px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cr);color:var(--dp);min-height:100vh;font-size:15px;line-height:1.6}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--cr2)}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--m);z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hdr-logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-em{width:42px;height:42px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--dp)}
+.l1{font-family:'Playfair Display',serif;font-size:15px;color:#fff}.l2{font-size:10px;color:rgba(255,255,255,.65);letter-spacing:1.2px;text-transform:uppercase}
+.hdr-r{display:flex;align-items:center;gap:.75rem}
+.npill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:5px 14px 5px 8px;cursor:pointer}
+.nav{width:28px;height:28px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--dp)}
+.uname{font-size:13px;color:#fff}
+.hbtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85);padding:6px 14px;border-radius:7px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:.2s}
+.hbtn:hover{background:rgba(255,255,255,.12);color:#fff}
+.nbtn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative}
+.ndot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--g);border-radius:50%;border:2px solid var(--m)}
+.sbar{position:fixed;top:var(--hh);left:0;width:var(--sw);height:calc(100vh - var(--hh));background:#fff;border-right:1px solid var(--bd);overflow-y:auto;z-index:100;padding-bottom:2rem}
+.sbsec{padding:1.25rem 0 .5rem}
+.sblbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);padding:.4rem 1.25rem;display:block;margin-bottom:.2rem}
+.nl{display:flex;align-items:center;gap:10px;padding:9px 1.25rem;color:var(--mu);font-size:13.5px;font-weight:400;transition:.15s;border-left:3px solid transparent;cursor:pointer;border-top:none;border-right:none;border-bottom:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;width:100%;text-align:left}
+.nl:hover{background:var(--cr);color:var(--dp)}.nl.active{background:rgba(139,26,26,.08);color:var(--m);border-left-color:var(--m);font-weight:500}
+.ni{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.sbft{padding:1rem 1.25rem;border-top:1px solid var(--bd);font-size:12px;color:var(--mu)}
+.pw{margin-left:var(--sw);margin-top:var(--hh);min-height:calc(100vh - var(--hh))}
+.pb{padding:2rem}
+.ptit{font-family:'Playfair Display',serif;font-size:28px;color:var(--dp);margin-bottom:.3rem}
+.psub{color:var(--mu);font-size:13.5px;margin-bottom:1.75rem}
+.srow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.75rem}
+.sc{background:#fff;border:1px solid var(--bd);border-radius:var(--rl);padding:1.25rem;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--m)}
+.sc.g::after{background:var(--g)}.sc.ok::after{background:var(--ok)}.sc.bl::after{background:var(--in)}.sc.rd::after{background:var(--er)}
+.sv{font-family:'Playfair Display',serif;font-size:30px;line-height:1}
+.sl{font-size:12px;color:var(--mu);margin-top:.4rem;font-weight:500}
+.sb{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;margin-top:.5rem}
+.sb-g{background:#d5f0e0;color:#1a5535}.sb-r{background:#fde0e0;color:#7a1515}.sb-y{background:#fef3d5;color:#7a4d00}.sb-b{background:#dceeff;color:#0c3a72}
+.card{background:#fff;border:1px solid var(--bd);border-radius:var(--rl);padding:1.5rem;margin-bottom:1.25rem;box-shadow:0 2px 16px rgba(139,26,26,.07)}
+.cardh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--bd)}
+.cardh h3{font-size:15px;font-weight:600;color:var(--dp)}.cardh span{font-size:12px;color:var(--mu)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{background:var(--cr2);padding:10px 12px;text-align:left;font-size:11px;font-weight:600;color:var(--mu);letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--bd)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--bd);color:var(--dp)}
+.tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:rgba(139,26,26,.02)}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.pg{background:#d5f0e0;color:#1a5535}.pr{background:#fde0e0;color:#7a1515}.py{background:#fef3d5;color:#7a4d00}.pb{background:#dceeff;color:#0c3a72}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--r);border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:500;transition:.2s;text-decoration:none}
+.bp{background:var(--m);color:#fff}.bp:hover{background:var(--md)}
+.bo{background:#fff;border:1px solid var(--bd);color:var(--dp)}.bo:hover{border-color:var(--m);color:var(--m)}
+.bsm{padding:5px 12px;font-size:12px}.brd{background:var(--er);color:#fff}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:.4rem;letter-spacing:.3px;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 14px;border:1px solid var(--bd);border-radius:var(--r);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--dp);background:#fff;outline:none;transition:.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--m);box-shadow:0 0 0 3px rgba(139,26,26,.08)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{padding:7px 16px;border:1px solid var(--bd);border-radius:20px;font-size:13px;cursor:pointer;background:#fff;color:var(--mu);font-family:'Plus Jakarta Sans',sans-serif;transition:.15s}
+.tab:hover{border-color:var(--m);color:var(--m)}.tab.active{background:var(--m);border-color:var(--m);color:#fff}
+.pbg{height:6px;background:var(--cr2);border-radius:3px;overflow:hidden}
+.pf{height:100%;border-radius:3px;transition:width .5s}
+.pfg{background:var(--ok)}.pfw{background:var(--wn)}.pfr{background:var(--er)}.pfm{background:var(--m)}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:var(--ok);color:#fff;padding:.85rem 1.4rem;border-radius:var(--r);font-size:14px;font-weight:500;opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none;max-width:340px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.toast.err{background:var(--er)}.toast.show{opacity:1;transform:translateY(0)}
+.mdbg{position:fixed;inset:0;background:rgba(26,8,8,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}
+.mdbx{background:#fff;border-radius:var(--rl);padding:2rem;width:100%;max-width:520px;position:relative;max-height:90vh;overflow-y:auto}
+.mdcl{position:absolute;top:1rem;right:1rem;width:30px;height:30px;border-radius:50%;border:none;background:var(--cr2);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.mdtit{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:1.25rem}
+.hidden{display:none!important}
+.ni-item{border-left:3px solid var(--bd);padding:.85rem 1rem;margin-bottom:.75rem;border-radius:0 8px 8px 0;cursor:pointer;transition:.15s}
+.ni-item:hover{background:var(--cr)}.ni-item.urg{border-left-color:var(--er);background:#fff8f8}.ni-item.inf{border-left-color:var(--in);background:#f0f5ff}
+.ni-tag{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:.2rem}
+.ni-tit{font-size:14px;font-weight:500}.ni-dt{font-size:12px;color:var(--mu);margin-top:.2rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.tl{position:relative;padding-left:2rem}
+.tl::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--bd)}
+.tli{position:relative;margin-bottom:1.25rem}
+.tld{position:absolute;left:-2rem;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid}
+.tld.g{background:var(--ok);border-color:var(--ok)}.tld.r{background:var(--er);border-color:var(--er)}.tld.y{background:var(--wn);border-color:var(--wn)}
+.pcard{display:flex;align-items:center;gap:1.25rem;background:var(--m);border-radius:var(--rl);padding:1.5rem;margin-bottom:1.75rem;color:#fff}
+.pav{width:70px;height:70px;border-radius:50%;border:3px solid var(--g);background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:24px;color:var(--g);flex-shrink:0}
+.pnm{font-family:'Playfair Display',serif;font-size:20px}.pmt{font-size:13px;opacity:.75;margin-top:.25rem}
+.pchips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}.pchip{background:rgba(255,255,255,.15);padding:3px 12px;border-radius:12px;font-size:12px}
+.ttg{display:grid;grid-template-columns:80px repeat(5,1fr);gap:4px;min-width:680px}
+.tth{background:var(--m);color:#fff;border-radius:8px;padding:10px 8px;text-align:center;font-size:13px;font-weight:600}
+.tttm{background:var(--cr2);border-radius:8px;padding:8px 6px;text-align:center;font-size:11px;color:var(--mu);font-weight:600;display:flex;align-items:center;justify-content:center;line-height:1.3}
+.ttc{border-radius:8px;padding:10px;min-height:72px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:.15s;border:1px solid transparent}
+.ttc.emp{background:var(--cr);border:1px dashed var(--bd);cursor:default}
+.cm{background:rgba(139,26,26,.1);border-color:rgba(139,26,26,.25)}.cg{background:rgba(200,146,42,.1);border-color:rgba(200,146,42,.3)}.cgr{background:rgba(30,107,68,.1);border-color:rgba(30,107,68,.25)}.cbl{background:rgba(26,74,138,.1);border-color:rgba(26,74,138,.25)}.cpr{background:rgba(90,35,130,.1);border-color:rgba(90,35,130,.25)}.ct{background:rgba(10,100,110,.1);border-color:rgba(10,100,110,.25)}
+.tts{font-size:12px;font-weight:600;line-height:1.3}.ttcd{font-size:10px;font-family:monospace;opacity:.7;margin-top:2px}.ttrm{font-size:10px;color:var(--mu);margin-top:4px}
+.cc{background:#fff;border:1px solid var(--bd);border-radius:var(--rl);padding:1.25rem;transition:.2s;position:relative;cursor:pointer}
+.cc.sel{border-color:var(--m);background:rgba(139,26,26,.03)}.cc:hover{border-color:var(--m)}
+.crb{display:inline-block;background:var(--cr2);color:var(--mu);font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+.sbar2{height:5px;background:var(--cr2);border-radius:3px;margin-top:6px}.sf{height:100%;border-radius:3px;background:var(--ok)}.sf.wn{background:var(--wn)}.sf.fl{background:var(--er)}
+.po{border:1px solid var(--bd);border-radius:10px;padding:.85rem;cursor:pointer;text-align:center;transition:.2s;background:#fff}
+.po:hover{border-color:var(--m)}.po.sel{border-color:var(--m);background:rgba(139,26,26,.05)}
+.lp{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--cr);position:relative;overflow:hidden}
+.lbs{position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(139,26,26,.06);top:-100px;right:-100px;pointer-events:none}
+.lbs2{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(200,146,42,.07);bottom:-50px;left:-50px;pointer-events:none}
+.lcard{background:#fff;border:1px solid var(--bd);border-radius:var(--rl);padding:2.5rem;width:100%;max-width:430px;box-shadow:0 8px 40px rgba(139,26,26,.1);position:relative;z-index:1}
+.lbrand{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.lbem{width:48px;height:48px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;color:var(--g);font-weight:700}
+.lt1{font-family:'Playfair Display',serif;font-size:17px;color:var(--dp)}.lt2{font-size:11px;color:var(--mu);letter-spacing:.8px}
+.ltit{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:.25rem}
+.lsub{color:var(--mu);font-size:13px;margin-bottom:1.75rem}
+.rtog{display:flex;background:var(--cr2);border-radius:10px;padding:4px;gap:4px;margin-bottom:1.5rem}
+.rbtn{flex:1;padding:8px;border:none;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:.2s;background:transparent;color:var(--mu)}
+.rbtn.active{background:var(--m);color:#fff}
+.lhint{text-align:center;font-size:12px;color:var(--mu);margin-top:1rem}
+#app-login{display:block}#app-shell{display:none}
+.ps{display:none}.ps.active{display:block}
+@media(max-width:900px){.sbar{transform:translateX(-100%)}.pw{margin-left:0}.g2{grid-template-columns:1fr}.fr{grid-template-columns:1fr}}
+</style>
+
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="app-login">
+<div class="lp">
+  <div class="lbs"></div><div class="lbs2"></div>
+  <div class="lcard">
+    <div class="lbrand">
+      <div class="lbem">NIT</div>
+      <div><div class="lt1">NIT Warangal</div><div class="lt2">Integrated Student Portal</div></div>
+    </div>
+    <h2 class="ltit">Welcome back</h2>
+    <p class="lsub">Sign in to access your academics, fees &amp; more</p>
+    <div class="fg"><label id="id-lbl">Roll Number</label><input type="text" id="lid" placeholder="Enter your roll number"></div>
+    <div class="fg"><label>Password</label><input type="password" id="lpw" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div id="login-err" style="display:none;background:#fde0e0;color:#7a1515;border-radius:8px;padding:.6rem 1rem;font-size:13px;margin-bottom:.75rem">Invalid roll number or password. Please try again.</div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:1rem"><a href="#" style="font-size:13px;color:var(--m);text-decoration:none" onclick="toast('Contact admin@nitw.ac.in for password reset');return false">Forgot password?</a></div>
+    <button class="btn bp" style="width:100%;justify-content:center;font-family:'Playfair Display',serif;font-size:16px" onclick="doLogin()">Sign In &rarr;</button>
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--bd);text-align:center;font-size:12px;color:var(--mu)">Help: <span style="color:var(--m)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a3cbc6cfd3c7c6d0c8e3cdcad7d48dc2c08dcacd">[email&#160;protected]</a></span></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== APP SHELL ===== -->
+<div id="app-shell">
+<header class="hdr">
+  <div class="hdr-logo" onclick="navigate('dashboard')">
+    <div class="logo-em">NIT</div>
+    <div><div class="l1">NIT Warangal</div><div class="l2">Student Portal</div></div>
+  </div>
+  <div class="hdr-r">
+    <div class="nbtn" onclick="navigate('notices')">&#128276;<div class="ndot"></div></div>
+    <div class="npill" onclick="navigate('profile')">
+      <div class="nav">VS</div>
+      <span class="uname">Vivek</span>
+    </div>
+    <button class="hbtn" onclick="doLogout()">Sign Out</button>
+  </div>
+</header>
+
+<nav class="sbar">
+  <div class="sbsec">
+    <span class="sblbl">Overview</span>
+    <button class="nl" data-pg="dashboard" onclick="navigate('dashboard')"><span class="ni">&#9632;</span> Dashboard</button>
+  </div>
+  <div class="sbsec">
+    <span class="sblbl">Academics</span>
+    <button class="nl" data-pg="results" onclick="navigate('results')"><span class="ni">&#9672;</span> Results</button>
+    <button class="nl" data-pg="attendance" onclick="navigate('attendance')"><span class="ni">&#9719;</span> Attendance</button>
+    <button class="nl" data-pg="courses" onclick="navigate('courses')"><span class="ni">&#128218;</span> Course Reg. (3.2)</button>
+  </div>
+  <div class="sbsec">
+    <span class="sblbl">Finance</span>
+    <button class="nl" data-pg="fees" onclick="navigate('fees')"><span class="ni">&#128179;</span> Fee Payment</button>
+  </div>
+  <div class="sbsec">
+    <span class="sblbl">Campus &amp; Career</span>
+    <button class="nl" data-pg="notices" onclick="navigate('notices')"><span class="ni">&#128226;</span> Notices</button>
+    <button class="nl" data-pg="noc" onclick="navigate('noc')"><span class="ni">&#128196;</span> NOC &amp; Documents</button>
+    <button class="nl" data-pg="internship" onclick="navigate('internship')"><span class="ni">&#128188;</span> Internship</button>
+  </div>
+  <div class="sbsec">
+    <span class="sblbl">Services</span>
+    <button class="nl" data-pg="hallticket" onclick="navigate('hallticket')"><span class="ni">&#127915;</span> Hall Ticket</button>
+    <button class="nl" data-pg="profile" onclick="navigate('profile')"><span class="ni">&#128100;</span> My Profile</button>
+  </div>
+  <div class="sbft">AY 2024&#8211;25 &nbsp;&middot;&nbsp; <span style="color:var(--m);font-weight:600">NITW</span></div>
+</nav>
+
+<div class="pw"><div class="pb">
+
+<!-- ==================== DASHBOARD ==================== -->
+<div class="ps active" id="pg-dashboard">
+<div class="pcard">
+  <div class="pav">VS</div>
+  <div>
+    <div class="pnm">Vivek S.</div>
+    <div class="pmt">B.Tech &middot; Current Semester: 3.2 &middot; Roll: 842030</div>
+    <div class="pchips">
+      <span class="pchip">Joined: 2020</span>
+      <span class="pchip">Reinstated: 2023</span>
+      <span class="pchip">NOC: Obtained &#10003;</span>
+      <span class="pchip">Deloitte Intern &#127482;&#127480;</span>
+    </div>
+  </div>
+</div>
+
+<!-- Alert: Fee Due -->
+<div style="background:#fff3cd;border:1px solid var(--g);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:.75rem">
+  <span style="font-size:20px">&#9888;</span>
+  <div>
+    <strong style="font-size:14px">Fee Payment Pending &#8212; Summer Course + Admission</strong>
+    <div style="font-size:13px;color:var(--mu);margin-top:.25rem">Summer Course Fee: <strong>&#8377;25,000</strong> &nbsp;+&nbsp; Admission Fee: <strong>&#8377;6,000</strong> &nbsp;=&nbsp; <strong style="color:var(--er)">&#8377;31,000 due</strong>. Please pay before semester commencement.</div>
+    <button class="btn bp bsm" style="margin-top:.6rem" onclick="navigate('fees')">Pay Now &rarr;</button>
+  </div>
+</div>
+
+<div class="srow">
+  <div class="sc"><div class="sv">3.2</div><div class="sl">Current Semester</div><div class="sb sb-b">In Progress</div></div>
+  <div class="sc g"><div class="sv">&#8377;31,000</div><div class="sl">Fee Due</div><div class="sb sb-r">Pay before sem start</div></div>
+  <div class="sc ok"><div class="sv">5</div><div class="sl">Sems Cleared</div><div class="sb sb-g">1.1 to 3.1 &#10003;</div></div>
+  <div class="sc bl"><div class="sv">&#8377;50K</div><div class="sl">Deloitte Stipend/mo</div><div class="sb sb-g">Internship Active</div></div>
+</div>
+
+<div class="g2">
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Quick Access</h3></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem">
+        <div style="background:var(--cr);border-radius:10px;padding:1rem;text-align:center;cursor:pointer" onclick="navigate('fees')"><div style="font-size:22px;margin-bottom:.4rem">&#128179;</div><div style="font-size:12px;font-weight:600">Pay Fee</div><div style="font-size:10px;color:var(--er);font-weight:600">&#8377;31K Due</div></div>
+        <div style="background:var(--cr);border-radius:10px;padding:1rem;text-align:center;cursor:pointer" onclick="navigate('results')"><div style="font-size:22px;margin-bottom:.4rem">&#128202;</div><div style="font-size:12px;font-weight:600">Results</div><div style="font-size:10px;color:var(--ok);font-weight:600">3.1 cleared</div></div>
+        <div style="background:var(--cr);border-radius:10px;padding:1rem;text-align:center;cursor:pointer" onclick="navigate('courses')"><div style="font-size:22px;margin-bottom:.4rem">&#128218;</div><div style="font-size:12px;font-weight:600">Sem 3.2</div><div style="font-size:10px;color:var(--in);font-weight:600">Registration</div></div>
+        <div style="background:var(--cr);border-radius:10px;padding:1rem;text-align:center;cursor:pointer" onclick="navigate('noc')"><div style="font-size:22px;margin-bottom:.4rem">&#128196;</div><div style="font-size:12px;font-weight:600">NOC</div><div style="font-size:10px;color:var(--ok);font-weight:600">Obtained</div></div>
+        <div style="background:var(--cr);border-radius:10px;padding:1rem;text-align:center;cursor:pointer" onclick="navigate('internship')"><div style="font-size:22px;margin-bottom:.4rem">&#127970;</div><div style="font-size:12px;font-weight:600">Deloitte</div><div style="font-size:10px;color:var(--ok);font-weight:600">US Intern</div></div>
+        <div style="background:var(--cr);border-radius:10px;padding:1rem;text-align:center;cursor:pointer" onclick="navigate('hallticket')"><div style="font-size:22px;margin-bottom:.4rem">&#127915;</div><div style="font-size:12px;font-weight:600">Hall Ticket</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardh"><h3>Academic Journey</h3></div>
+      <div class="tl">
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Joined NITW &#8212; B.Tech 1st Year</div><div style="font-size:12px;color:var(--mu)">Academic Year 2020&#8211;21 &middot; Roll No: 842030</div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Semester 1.1 &amp; 1.2 Completed</div><div style="font-size:12px;color:var(--mu)">2020&#8211;21 &middot; <span style="color:var(--ok);font-weight:600">All Clear &#10003;</span></div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Semester 2.1 &amp; 2.2 Completed</div><div style="font-size:12px;color:var(--mu)">2021&#8211;22 &middot; <span style="color:var(--ok);font-weight:600">All Clear &#10003;</span></div></div>
+        <div class="tli"><div class="tld r"></div><div style="font-size:14px;font-weight:600">Discontinued from Programme</div><div style="font-size:12px;color:var(--mu)">2023 &middot; After completing Year 2</div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Reinstatement &amp; Re-admission to 3rd Year</div><div style="font-size:12px;color:var(--mu)">2023 &middot; Re-enrolled starting Sem 3.1 &middot; <span style="color:var(--ok);font-weight:600">Admission Approved &#10003;</span></div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Semester 3.1 Completed</div><div style="font-size:12px;color:var(--mu)">2024 &middot; <span style="color:var(--ok);font-weight:600">All Clear &#10003;</span></div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">NOC Obtained for Internship</div><div style="font-size:12px;color:var(--mu)">2025 &middot; <span style="color:var(--ok);font-weight:600">NOC Granted &#10003;</span></div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Deloitte US Internship &#8212; Active</div><div style="font-size:12px;color:var(--mu)">2025 &middot; Stipend: &#8377;50,000/month &middot; <span style="color:var(--ok);font-weight:600">Ongoing &#10003;</span></div></div>
+        <div class="tli"><div class="tld" style="background:var(--in);border-color:var(--in)"></div><div style="font-size:14px;font-weight:600">Semester 3.2 &#8212; Currently Pursuing</div><div style="font-size:12px;color:var(--mu)">2025 &middot; Registered &middot; Fee Pending: <span style="color:var(--er);font-weight:600">&#8377;31,000</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Semester Status Overview</h3></div>
+      <table class="tbl">
+        <thead><tr><th>Semester</th><th>Year</th><th>Status</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Sem 1.1</td><td>2020&#8211;21</td><td><span class="pill pg">Completed</span></td><td><span class="pill pg">All Clear</span></td></tr>
+          <tr><td>Sem 1.2</td><td>2020&#8211;21</td><td><span class="pill pg">Completed</span></td><td><span class="pill pg">All Clear</span></td></tr>
+          <tr><td>Sem 2.1</td><td>2021&#8211;22</td><td><span class="pill pg">Completed</span></td><td><span class="pill pg">All Clear</span></td></tr>
+          <tr><td>Sem 2.2</td><td>2021&#8211;22</td><td><span class="pill pg">Completed</span></td><td><span class="pill pg">All Clear</span></td></tr>
+          <tr><td colspan="4" style="background:var(--cr2);font-size:11px;color:var(--mu);font-weight:600;letter-spacing:.5px">&#8212; DISCONTINUATION PERIOD 2023 &#8212;</td></tr>
+          <tr><td>Sem 3.1</td><td>2023&#8211;24</td><td><span class="pill pg">Completed</span></td><td><span class="pill pg">All Clear</span></td></tr>
+          <tr style="background:rgba(26,74,138,.04)"><td><strong>Sem 3.2</strong></td><td><strong>2024&#8211;25</strong></td><td><span class="pill pb">Pursuing</span></td><td><span class="pill py">Awaited</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="cardh"><h3>Internship Highlight</h3></div>
+      <div style="background:linear-gradient(135deg,#003366,#0066cc);border-radius:12px;padding:1.5rem;color:#fff;margin-bottom:1rem">
+        <div style="font-size:11px;opacity:.75;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem">Active Internship 2025</div>
+        <div style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:.25rem">Deloitte</div>
+        <div style="font-size:13px;opacity:.85;margin-bottom:1rem">United States &middot; Technology Consulting</div>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+          <div><div style="font-size:10px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Monthly Stipend</div><div style="font-family:'Playfair Display',serif;font-size:22px">&#8377;50,000</div></div>
+          <div><div style="font-size:10px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Status</div><div style="font-size:16px;font-weight:600;margin-top:.25rem">&#10003; Active</div></div>
+          <div><div style="font-size:10px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">NOC</div><div style="font-size:16px;font-weight:600;margin-top:.25rem">&#10003; Obtained</div></div>
+        </div>
+      </div>
+      <button class="btn bo bsm" onclick="navigate('internship')">View Details &rarr;</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== RESULTS ==================== -->
+<div class="ps" id="pg-results">
+<div class="ptit">Academic Results</div><p class="psub">Semesters 1.1 through 3.1 completed &middot; Sem 3.2 results awaited</p>
+
+<div class="tabs" id="sem-tabs">
+  <button class="tab active" data-sem="11">Sem 1.1</button>
+  <button class="tab" data-sem="12">Sem 1.2</button>
+  <button class="tab" data-sem="21">Sem 2.1</button>
+  <button class="tab" data-sem="22">Sem 2.2</button>
+  <button class="tab" data-sem="31">Sem 3.1</button>
+  <button class="tab" data-sem="32">Sem 3.2 &#9203;</button>
+</div>
+
+<div class="srow" style="max-width:600px">
+  <div class="sc"><div class="sv" id="r-sgpa">7.8</div><div class="sl">SGPA</div></div>
+  <div class="sc g"><div class="sv" id="r-cr">20</div><div class="sl">Credits Earned</div></div>
+  <div class="sc ok"><div class="sv" id="r-cgpa">7.8</div><div class="sl">CGPA</div></div>
+</div>
+
+<div id="sem32-note" class="hidden" style="background:#f0f5ff;border:1px solid var(--in);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem">
+  <span style="font-size:20px">&#9203;</span>
+  <div><strong>Semester 3.2 is currently in progress.</strong> Results will be declared after end-semester examinations. Your registration slip is available below.</div>
+</div>
+
+<div class="card" id="grade-card">
+  <div class="cardh"><h3 id="grade-tit">Grade Sheet &#8212; Semester 1.1</h3><button class="btn bo bsm" onclick="toast('Grade sheet downloaded')">&#8659; Download</button></div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Subject</th><th>Code</th><th>Credits</th><th>Grade</th><th>Grade Pts</th><th>Credit Pts</th></tr></thead><tbody id="grade-body"></tbody><tfoot><tr style="background:var(--cr2)"><td colspan="2" style="font-weight:600;padding:10px 12px">Total</td><td id="t-cr" style="font-weight:600;padding:10px 12px"></td><td></td><td></td><td id="t-cp" style="font-weight:600;padding:10px 12px"></td></tr></tfoot></table></div>
+</div>
+
+<!-- Sem 3.2 Registration Slip -->
+<div class="card hidden" id="reg-slip-card">
+  <div class="cardh"><h3>Semester 3.2 &#8212; Course Registration Slip</h3><button class="btn bo bsm" onclick="toast('Registration slip downloaded')">&#8659; Download</button></div>
+  <div style="border:1px solid var(--bd);border-radius:10px;padding:1.25rem;margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
+      <div><div style="font-family:'Playfair Display',serif;font-size:18px">Registration Slip</div><div style="font-size:12px;color:var(--mu)">Semester 3.2 &middot; AY 2024&#8211;25</div></div>
+      <span class="pill pb">Registration Confirmed</span>
+    </div>
+    <table class="tbl" style="font-size:13px">
+      <thead><tr><th>Course Code</th><th>Course Name</th><th>Credits</th><th>Faculty</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:monospace">CS301</td><td>Data Structures &amp; Algorithms</td><td>4</td><td>Dr. R. Prasad</td><td><span class="pill pg">Registered</span></td></tr>
+        <tr><td style="font-family:monospace">CS302</td><td>Database Management Systems</td><td>4</td><td>Dr. S. Lakshmi</td><td><span class="pill pg">Registered</span></td></tr>
+        <tr><td style="font-family:monospace">CS303</td><td>Computer Networks</td><td>3</td><td>Dr. M. Ravi</td><td><span class="pill pg">Registered</span></td></tr>
+        <tr><td style="font-family:monospace">MA301</td><td>Discrete Mathematics</td><td>3</td><td>Dr. P. Aruna</td><td><span class="pill pg">Registered</span></td></tr>
+        <tr><td style="font-family:monospace">CS304</td><td>Operating Systems</td><td>3</td><td>Dr. T. Suresh</td><td><span class="pill pg">Registered</span></td></tr>
+        <tr><td style="font-family:monospace">CS301L</td><td>DSA Lab</td><td>2</td><td>Lab In-charge</td><td><span class="pill pg">Registered</span></td></tr>
+        <tr style="background:var(--cr2)"><td colspan="2" style="font-weight:600;padding:10px 12px">Total Credits Registered</td><td style="font-weight:700;padding:10px 12px">19</td><td colspan="2"></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:1rem;padding:.75rem;background:var(--cr);border-radius:8px;font-size:12px;color:var(--mu)">&#9888; Results for Sem 3.2 are not yet published. This slip confirms your course registration only.</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardh"><h3>CGPA Progression</h3></div>
+  <div style="display:flex;align-items:flex-end;gap:1.25rem;padding:1rem 0;overflow-x:auto">
+    <div style="text-align:center;flex-shrink:0"><div style="background:var(--m);width:36px;height:156px;border-radius:6px 6px 0 0;margin:0 auto"></div><div style="font-size:12px;font-weight:600;margin-top:4px">7.8</div><div style="font-size:10px;color:var(--mu)">Sem 1.1</div></div>
+    <div style="text-align:center;flex-shrink:0"><div style="background:var(--m);width:36px;height:160px;border-radius:6px 6px 0 0;margin:0 auto"></div><div style="font-size:12px;font-weight:600;margin-top:4px">8.0</div><div style="font-size:10px;color:var(--mu)">Sem 1.2</div></div>
+    <div style="text-align:center;flex-shrink:0"><div style="background:var(--m);width:36px;height:158px;border-radius:6px 6px 0 0;margin:0 auto"></div><div style="font-size:12px;font-weight:600;margin-top:4px">7.9</div><div style="font-size:10px;color:var(--mu)">Sem 2.1</div></div>
+    <div style="text-align:center;flex-shrink:0"><div style="background:var(--m);width:36px;height:162px;border-radius:6px 6px 0 0;margin:0 auto"></div><div style="font-size:12px;font-weight:600;margin-top:4px">8.1</div><div style="font-size:10px;color:var(--mu)">Sem 2.2</div></div>
+    <div style="text-align:center;flex-shrink:0"><div style="background:var(--m);width:36px;height:164px;border-radius:6px 6px 0 0;margin:0 auto"></div><div style="font-size:12px;font-weight:600;margin-top:4px">8.2</div><div style="font-size:10px;color:var(--mu)">Sem 3.1</div></div>
+    <div style="text-align:center;flex-shrink:0"><div style="background:var(--cr2);border:2px dashed var(--bd);width:36px;height:170px;border-radius:6px 6px 0 0;margin:0 auto"></div><div style="font-size:12px;font-weight:600;margin-top:4px;color:var(--mu)">&#8212;</div><div style="font-size:10px;color:var(--mu)">Sem 3.2</div></div>
+  </div>
+  <div style="font-size:12px;color:var(--mu)">Grade scale: O=10, A+=9, A=8, B+=7, B=6, C=5, F=0 &nbsp;&middot;&nbsp; Cumulative CGPA after Sem 3.1: <strong>8.0</strong></div>
+</div>
+</div>
+
+<!-- ==================== ATTENDANCE ==================== -->
+<div class="ps" id="pg-attendance">
+<div class="ptit">Attendance &#8212; Semester 3.2</div><p class="psub">Current semester attendance &middot; Minimum 75% required</p>
+<div class="srow" style="max-width:500px">
+  <div class="sc"><div class="sv">81%</div><div class="sl">Overall</div><div class="sb sb-g">Above minimum</div></div>
+  <div class="sc g"><div class="sv">0</div><div class="sl">Shortage Alerts</div><div class="sb sb-g">All subjects safe</div></div>
+  <div class="sc ok"><div class="sv">6</div><div class="sl">Subjects</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem" id="att-grid"></div>
+</div>
+
+<!-- ==================== FEES ==================== -->
+<div class="ps" id="pg-fees">
+<div class="ptit">Fee Payment</div><p class="psub">Summer course fee &amp; admission fee for Semester 3.2</p>
+
+<div style="background:#fde0e0;border:1px solid var(--er);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:.75rem">
+  <span style="font-size:20px">&#128679;</span>
+  <div>
+    <strong style="font-size:14px;color:var(--er)">Fee Payment Due &#8212; Action Required</strong>
+    <div style="font-size:13px;color:var(--mu);margin-top:.25rem">Your Semester 3.2 enrollment is pending fee clearance. Pay immediately to avoid registration cancellation.</div>
+  </div>
+</div>
+
+<div class="srow" style="max-width:700px">
+  <div class="sc rd"><div class="sv">&#8377;31,000</div><div class="sl">Total Amount Due</div><div class="sb sb-r">Pay immediately</div></div>
+  <div class="sc g"><div class="sv">&#8377;25,000</div><div class="sl">Summer Course Fee</div></div>
+  <div class="sc bl"><div class="sv">&#8377;6,000</div><div class="sl">Admission Fee</div></div>
+</div>
+
+<div class="g2">
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Previous Payments</h3></div>
+      <div class="tl">
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Year 1 Tuition Fee (Sem 1.1 + 1.2)</div><div style="font-family:'Playfair Display',serif;font-size:20px">&#8377;85,000</div><div style="font-size:12px;color:var(--mu)">AY 2020&#8211;21 &middot; <span class="pill pg">&#10003; Paid</span></div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Year 2 Tuition Fee (Sem 2.1 + 2.2)</div><div style="font-family:'Playfair Display',serif;font-size:20px">&#8377;88,000</div><div style="font-size:12px;color:var(--mu)">AY 2021&#8211;22 &middot; <span class="pill pg">&#10003; Paid</span></div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Re-admission Fee (Sem 3.1)</div><div style="font-family:'Playfair Display',serif;font-size:20px">&#8377;12,000</div><div style="font-size:12px;color:var(--mu)">2023 &middot; Reinstatement &middot; <span class="pill pg">&#10003; Paid</span></div></div>
+        <div class="tli"><div class="tld g"></div><div style="font-size:14px;font-weight:600">Semester 3.1 Tuition Fee</div><div style="font-family:'Playfair Display',serif;font-size:20px">&#8377;45,000</div><div style="font-size:12px;color:var(--mu)">AY 2023&#8211;24 &middot; <span class="pill pg">&#10003; Paid</span></div></div>
+        <div class="tli"><div class="tld r"></div><div style="font-size:14px;font-weight:600">Summer Course Fee + Admission &#8212; Sem 3.2</div><div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--er)">&#8377;31,000</div><div style="font-size:12px;color:var(--mu)">AY 2024&#8211;25 &middot; <span class="pill pr">&#9888; Pending</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Pay Now &#8212; Semester 3.2</h3></div>
+      <div style="background:var(--cr);border-radius:10px;padding:1.25rem;margin-bottom:1.25rem">
+        <div style="font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem">Fee Breakdown</div>
+        <table style="width:100%;font-size:13px">
+          <tr><td style="padding:5px 0;color:var(--mu)">Summer Course Fee</td><td style="text-align:right;font-weight:600">&#8377;25,000</td></tr>
+          <tr><td style="padding:5px 0;color:var(--mu)">Admission Fee (Reinstatement)</td><td style="text-align:right;font-weight:600">&#8377;6,000</td></tr>
+          <tr style="border-top:1px solid var(--bd)"><td style="padding:8px 0 0;font-weight:700;font-size:15px">Total Payable</td><td style="text-align:right;font-family:'Playfair Display',serif;font-size:24px;padding:8px 0 0;color:var(--er)">&#8377;31,000</td></tr>
+        </table>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:.75rem;color:var(--mu);text-transform:uppercase;letter-spacing:.5px">Payment Method</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem">
+        <div class="po sel" onclick="selPay(this)"><div style="font-size:20px;margin-bottom:.3rem">&#127970;</div><div style="font-size:13px;font-weight:500">Net Banking</div></div>
+        <div class="po" onclick="selPay(this)"><div style="font-size:20px;margin-bottom:.3rem">&#128241;</div><div style="font-size:13px;font-weight:500">UPI / GPay</div></div>
+        <div class="po" onclick="selPay(this)"><div style="font-size:20px;margin-bottom:.3rem">&#128179;</div><div style="font-size:13px;font-weight:500">Debit Card</div></div>
+        <div class="po" onclick="selPay(this)"><div style="font-size:20px;margin-bottom:.3rem">&#128180;</div><div style="font-size:13px;font-weight:500">Credit Card</div></div>
+      </div>
+      <div style="background:#fff8e6;border:1px solid var(--g);border-radius:8px;padding:.75rem;font-size:12px;color:var(--mu);margin-bottom:1rem">&#9888; You will be redirected to NITW secure payment gateway. Do not refresh during payment.</div>
+      <button class="btn bp" style="width:100%;justify-content:center;font-family:'Playfair Display',serif;font-size:16px" onclick="openM('pay-m')">Pay &#8377;31,000 Securely &rarr;</button>
+    </div>
+  </div>
+</div>
+<div id="pay-m" class="mdbg hidden"><div class="mdbx"><button class="mdcl" onclick="closeM('pay-m')">&#10005;</button><div class="mdtit">Confirm Payment</div><div style="background:var(--cr);border-radius:10px;padding:1.25rem;margin-bottom:1rem"><div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--er)">&#8377;31,000</div><div style="font-size:13px;color:var(--mu);margin-top:.25rem">Summer Course + Admission Fee &middot; Roll: 842030 &middot; Vivek S.</div></div><div class="fg"><label>Confirm Password</label><input type="password" placeholder="Enter your password to confirm"></div><button class="btn bp" style="width:100%;justify-content:center" onclick="closeM('pay-m');toast('&#10003; Payment of &#8377;31,000 successful! Receipt will be emailed to your registered email.')">Confirm &amp; Pay &#8377;31,000</button></div></div>
+</div>
+
+<!-- ==================== NOTICES ==================== -->
+<div class="ps" id="pg-notices">
+<div class="ptit">Notices &amp; Announcements</div><p class="psub">Official communications from NITW</p>
+<div class="g2">
+  <div>
+    <div class="ni-item urg" onclick="showNotice(1)"><div class="ni-tag" style="color:var(--er)">&#9679; URGENT &mdash; FEE</div><div class="ni-tit">Summer Course &amp; Admission Fee Due &#8212; Sem 3.2</div><div class="ni-dt">10 Apr 2025 &middot; Academic Section</div></div>
+    <div class="ni-item inf" onclick="showNotice(2)"><div class="ni-tag" style="color:var(--in)">&#9679; ACADEMIC</div><div class="ni-tit">Semester 3.2 Classes Commence &#8212; Timetable Released</div><div class="ni-dt">8 Apr 2025 &middot; All Departments</div></div>
+    <div class="ni-item" onclick="showNotice(3)"><div class="ni-tag" style="color:var(--ok)">&#9679; INTERNSHIP</div><div class="ni-tit">NOC Approved &#8212; Deloitte US Internship</div><div class="ni-dt">1 Mar 2025 &middot; Placement Cell</div></div>
+    <div class="ni-item" onclick="showNotice(4)"><div class="ni-tag" style="color:var(--mu)">&#9679; EXAM</div><div class="ni-tit">Hall Ticket for Sem 3.2 Mid-Semester &#8212; Available Now</div><div class="ni-dt">5 Apr 2025 &middot; Examination Section</div></div>
+  </div>
+  <div class="card" id="notice-detail"><div style="text-align:center;padding:2rem;color:var(--mu)"><div style="font-size:32px;margin-bottom:.5rem">&#128226;</div><div>Click a notice to read in full</div></div></div>
+</div>
+</div>
+
+<!-- ==================== NOC & DOCUMENTS ==================== -->
+<div class="ps" id="pg-noc">
+<div class="ptit">NOC &amp; Official Documents</div><p class="psub">No Objection Certificate and other official letters</p>
+<div class="srow" style="max-width:600px">
+  <div class="sc ok"><div class="sv">&#10003;</div><div class="sl">NOC Status</div><div class="sb sb-g">Obtained</div></div>
+  <div class="sc g"><div class="sv">2</div><div class="sl">Documents Issued</div></div>
+  <div class="sc bl"><div class="sv">Active</div><div class="sl">Internship Status</div></div>
+</div>
+<div class="g2">
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>No Objection Certificate (NOC)</h3><span class="pill pg">Obtained &#10003;</span></div>
+      <div style="border:2px solid var(--ok);border-radius:10px;padding:1.5rem;margin-bottom:1rem">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><div style="width:48px;height:48px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;color:var(--g);font-weight:700">NIT</div><div><div style="font-family:'Playfair Display',serif;font-size:17px">National Institute of Technology, Warangal</div><div style="font-size:12px;color:var(--mu)">NO OBJECTION CERTIFICATE</div></div></div>
+        <table class="tbl" style="font-size:13px"><tr><td style="color:var(--mu);width:40%">Student Name</td><td><strong>Vivek S.</strong></td></tr><tr><td style="color:var(--mu)">Roll Number</td><td style="font-family:monospace"><strong>842030</strong></td></tr><tr><td style="color:var(--mu)">Programme</td><td>B.Tech (Pursuing &mdash; Sem 3.2)</td></tr><tr><td style="color:var(--mu)">Internship At</td><td><strong>Deloitte, United States</strong></td></tr><tr><td style="color:var(--mu)">Stipend</td><td><strong>&#8377;50,000 per month</strong></td></tr><tr><td style="color:var(--mu)">NOC Issue Date</td><td>1 March 2025</td></tr><tr><td style="color:var(--mu)">Valid Until</td><td>31 August 2025</td></tr><tr><td style="color:var(--mu)">Issued By</td><td>Dean (Academics), NITW</td></tr><tr><td style="color:var(--mu)">Status</td><td><span class="pill pg">&#10003; Active &amp; Valid</span></td></tr></table>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--bd);font-size:12px;color:var(--mu);line-height:1.6">This certificate confirms that the institute has <strong>no objection</strong> to the student undertaking an internship at the above organisation during the specified period. The student is permitted to pursue this internship alongside their academic responsibilities.</div>
+      </div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <button class="btn bp bsm" onclick="toast('NOC downloaded as PDF')">&#8659; Download NOC (PDF)</button>
+        <button class="btn bo bsm" onclick="toast('NOC sent to registered email')">&#9993; Email NOC</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Reinstatement Letter</h3><span class="pill pg">Issued &#10003;</span></div>
+      <table class="tbl" style="font-size:13px"><tr><td style="color:var(--mu);width:45%">Document</td><td>Reinstatement / Re-admission Letter</td></tr><tr><td style="color:var(--mu)">Issued</td><td>August 2023</td></tr><tr><td style="color:var(--mu)">Re-joined as</td><td>3rd Year B.Tech (Sem 3.1)</td></tr><tr><td style="color:var(--mu)">Status</td><td><span class="pill pg">&#10003; Valid</span></td></tr></table>
+      <button class="btn bo bsm" style="margin-top:1rem" onclick="toast('Reinstatement letter downloaded')">&#8659; Download</button>
+    </div>
+    <div class="card">
+      <div class="cardh"><h3>Bonafide Certificate</h3></div>
+      <div style="font-size:13px;color:var(--mu);margin-bottom:1rem">A bonafide certificate confirming you are a currently enrolled student of NITW pursuing B.Tech.</div>
+      <button class="btn bp bsm" onclick="toast('Bonafide certificate request submitted. Ready in 2 working days.')">Request Certificate</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== INTERNSHIP ==================== -->
+<div class="ps" id="pg-internship">
+<div class="ptit">Internship &#8212; Deloitte US</div><p class="psub">Active internship details, stipend &amp; status</p>
+<div style="background:linear-gradient(135deg,#002a5c,#0052a3);border-radius:var(--rl);padding:2rem;color:#fff;margin-bottom:1.5rem">
+  <div style="font-size:11px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.75rem">Active Internship 2025</div>
+  <div style="font-family:'Playfair Display',serif;font-size:32px;margin-bottom:.25rem">Deloitte</div>
+  <div style="font-size:16px;opacity:.85;margin-bottom:1.5rem">United States &middot; Technology Consulting Division</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.5rem">
+    <div><div style="font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.5px">Monthly Stipend</div><div style="font-family:'Playfair Display',serif;font-size:28px;margin-top:.25rem">&#8377;50,000</div></div>
+    <div><div style="font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.5px">Status</div><div style="font-size:18px;font-weight:600;margin-top:.5rem">&#10003; Active</div></div>
+    <div><div style="font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.5px">Location</div><div style="font-size:18px;font-weight:600;margin-top:.5rem">United States</div></div>
+    <div><div style="font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.5px">NOC</div><div style="font-size:18px;font-weight:600;margin-top:.5rem">&#10003; Obtained</div></div>
+  </div>
+</div>
+<div class="g2">
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Internship Details</h3></div>
+      <table class="tbl"><tr><td style="color:var(--mu);width:40%">Organisation</td><td><strong>Deloitte</strong></td></tr><tr><td style="color:var(--mu)">Location</td><td>United States (US Office)</td></tr><tr><td style="color:var(--mu)">Division</td><td>Technology Consulting</td></tr><tr><td style="color:var(--mu)">Role</td><td>Technology Intern</td></tr><tr><td style="color:var(--mu)">Duration</td><td>2025 (Ongoing)</td></tr><tr><td style="color:var(--mu)">Monthly Stipend</td><td><strong style="font-size:16px">&#8377;50,000</strong></td></tr><tr><td style="color:var(--mu)">NITW NOC</td><td><span class="pill pg">&#10003; Obtained &amp; Valid</span></td></tr><tr><td style="color:var(--mu)">Academic Standing</td><td>B.Tech, Sem 3.2 (Pursuing)</td></tr></table>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Stipend Summary</h3></div>
+      <div style="background:linear-gradient(135deg,rgba(30,107,68,.1),rgba(30,107,68,.05));border:1px solid rgba(30,107,68,.3);border-radius:10px;padding:1.25rem;text-align:center;margin-bottom:1rem">
+        <div style="font-size:12px;color:var(--ok);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem">Monthly Stipend</div>
+        <div style="font-family:'Playfair Display',serif;font-size:42px;color:var(--ok)">&#8377;50,000</div>
+        <div style="font-size:13px;color:var(--mu);margin-top:.5rem">per month &middot; Deloitte US</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.5rem">
+        <div style="display:flex;justify-content:space-between;padding:.6rem;background:var(--cr);border-radius:8px"><span style="font-size:13px;color:var(--mu)">Internship Status</span><span class="pill pg">Active &#10003;</span></div>
+        <div style="display:flex;justify-content:space-between;padding:.6rem;background:var(--cr);border-radius:8px"><span style="font-size:13px;color:var(--mu)">NOC Status</span><span class="pill pg">Valid &#10003;</span></div>
+        <div style="display:flex;justify-content:space-between;padding:.6rem;background:var(--cr);border-radius:8px"><span style="font-size:13px;color:var(--mu)">Academic Continuation</span><span class="pill pg">Sem 3.2 Registered</span></div>
+      </div>
+      <button class="btn bo bsm" style="margin-top:1rem;width:100%;justify-content:center" onclick="navigate('noc')">View NOC Document &rarr;</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== COURSE REGISTRATION 3.2 ==================== -->
+<div class="ps" id="pg-courses">
+<div class="ptit">Course Registration &#8212; Semester 3.2</div><p class="psub">AY 2024&#8211;25 &middot; Registration confirmed</p>
+<div style="background:#f0f5ff;border:1px solid var(--in);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem">
+  <span style="font-size:20px">&#128203;</span>
+  <div style="font-size:14px;color:#1a3a6a"><strong>Registration confirmed for Semester 3.2.</strong> Results will be declared after end-semester exams. Fee payment of &#8377;31,000 is pending.</div>
+</div>
+<div class="srow" style="max-width:600px">
+  <div class="sc ok"><div class="sv">6</div><div class="sl">Courses Registered</div><div class="sb sb-g">&#10003; Confirmed</div></div>
+  <div class="sc g"><div class="sv">19</div><div class="sl">Total Credits</div></div>
+  <div class="sc rd"><div class="sv">&#8377;31K</div><div class="sl">Fee Pending</div><div class="sb sb-r">Pay Now</div></div>
+</div>
+<div class="card">
+  <div class="cardh"><h3>Registered Courses &#8212; Semester 3.2</h3><button class="btn bo bsm" onclick="toast('Registration slip downloaded')">&#8659; Download Slip</button></div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Code</th><th>Course Name</th><th>Credits</th><th>Faculty</th><th>Schedule</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td style="font-family:monospace">CS301</td><td>Data Structures &amp; Algorithms</td><td>4</td><td>Dr. R. Prasad</td><td>Mon, Wed, Fri 9–10 AM</td><td><span class="pill pg">Registered</span></td></tr>
+    <tr><td style="font-family:monospace">CS302</td><td>Database Management Systems</td><td>4</td><td>Dr. S. Lakshmi</td><td>Tue, Thu 10–11:30 AM</td><td><span class="pill pg">Registered</span></td></tr>
+    <tr><td style="font-family:monospace">CS303</td><td>Computer Networks</td><td>3</td><td>Dr. M. Ravi</td><td>Mon, Wed 2–3 PM</td><td><span class="pill pg">Registered</span></td></tr>
+    <tr><td style="font-family:monospace">MA301</td><td>Discrete Mathematics</td><td>3</td><td>Dr. P. Aruna</td><td>Tue, Thu 8–9 AM</td><td><span class="pill pg">Registered</span></td></tr>
+    <tr><td style="font-family:monospace">CS304</td><td>Operating Systems</td><td>3</td><td>Dr. T. Suresh</td><td>Mon, Wed 11 AM–12 PM</td><td><span class="pill pg">Registered</span></td></tr>
+    <tr><td style="font-family:monospace">CS301L</td><td>DSA Lab</td><td>2</td><td>Lab In-charge</td><td>Fri 2–5 PM</td><td><span class="pill pg">Registered</span></td></tr>
+    <tr style="background:var(--cr2)"><td colspan="2" style="font-weight:700;padding:10px 12px">Total</td><td style="font-weight:700;padding:10px 12px">19 Credits</td><td colspan="3"></td></tr>
+  </tbody></table></div>
+  <div style="margin-top:1rem;background:#fff8e6;border:1px solid var(--g);border-radius:8px;padding:.75rem;font-size:12px;color:var(--mu)">&#9888; Semester 3.2 results are not yet published. This is your registration confirmation. Pay &#8377;31,000 to complete enrollment.</div>
+</div>
+</div>
+
+<!-- ==================== HALL TICKET ==================== -->
+<div class="ps" id="pg-hallticket">
+<div class="ptit">Examination Hall Ticket</div><p class="psub">Mid-semester examination admit card &#8212; Semester 3.2</p>
+<div style="background:#fff8e6;border:1px solid var(--g);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem"><span style="font-size:20px">&#9989;</span><div><strong>Hall Ticket Available</strong> &#8212; Your mid-semester hall ticket is ready.</div></div>
+<div style="background:#fff;border:2px solid var(--m);border-radius:var(--rl);max-width:720px;overflow:hidden;margin-bottom:1.5rem" id="htcard">
+  <div style="background:var(--m);padding:1.25rem 1.5rem;color:#fff;display:flex;align-items:center;gap:1rem">
+    <div style="width:54px;height:54px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--dp);flex-shrink:0">NIT</div>
+    <div><div style="font-family:'Playfair Display',serif;font-size:18px">National Institute of Technology, Warangal</div><div style="font-size:12px;opacity:.8">Deemed to be University &#8212; Institute of National Importance</div><div style="font-size:14px;font-weight:600;margin-top:.25rem;color:var(--g)">HALL TICKET &#8212; MID-SEMESTER EXAMINATION &#8212; SEM 3.2</div></div>
+  </div>
+  <div style="padding:1.5rem">
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><td style="color:var(--mu);padding:5px 0;width:40%">Student Name</td><td style="font-weight:600;padding:5px 0">VIVEK S.</td></tr><tr><td style="color:var(--mu);padding:5px 0">Roll Number</td><td style="font-weight:600;padding:5px 0;font-family:monospace">842030</td></tr><tr><td style="color:var(--mu);padding:5px 0">Programme</td><td style="padding:5px 0">B.Tech &#8212; 3rd Year</td></tr><tr><td style="color:var(--mu);padding:5px 0">Semester</td><td style="padding:5px 0">3.2 (Third Year, Second Semester)</td></tr><tr><td style="color:var(--mu);padding:5px 0">Joined</td><td style="padding:5px 0">2020 (Reinstated 2023)</td></tr></table></div>
+      <div style="width:90px;text-align:center;flex-shrink:0"><div style="width:85px;height:100px;border:1px solid var(--bd);border-radius:6px;background:var(--cr2);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mu);margin:0 auto">Photo</div><div style="font-size:10px;color:var(--mu);margin-top:4px">Affix &amp; sign</div></div>
+    </div>
+    <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--bd)">
+      <div style="font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.5px;text-transform:uppercase;margin-bottom:.75rem">Examination Schedule</div>
+      <table class="tbl" style="font-size:13px"><thead><tr><th>Date</th><th>Day</th><th>Subject</th><th>Code</th><th>Time</th><th>Hall</th></tr></thead><tbody>
+        <tr><td>18 Apr 2025</td><td>Fri</td><td>Data Structures &amp; Algorithms</td><td style="font-family:monospace">CS301</td><td>9:00&#8211;11:00 AM</td><td>S-201</td></tr>
+        <tr><td>19 Apr 2025</td><td>Sat</td><td>Database Management Systems</td><td style="font-family:monospace">CS302</td><td>9:00&#8211;11:00 AM</td><td>S-202</td></tr>
+        <tr><td>21 Apr 2025</td><td>Mon</td><td>Computer Networks</td><td style="font-family:monospace">CS303</td><td>2:00&#8211;4:00 PM</td><td>S-105</td></tr>
+        <tr><td>22 Apr 2025</td><td>Tue</td><td>Discrete Mathematics</td><td style="font-family:monospace">MA301</td><td>9:00&#8211;11:00 AM</td><td>S-301</td></tr>
+        <tr><td>23 Apr 2025</td><td>Wed</td><td>Operating Systems</td><td style="font-family:monospace">CS304</td><td>9:00&#8211;11:00 AM</td><td>S-104</td></tr>
+      </tbody></table>
+    </div>
+    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+      <div style="font-size:11px;color:var(--mu);max-width:360px;line-height:1.6"><strong>Instructions:</strong> Carry this ticket (printed) with a valid photo ID. Mobile phones strictly prohibited. Report 15 minutes early.</div>
+      <div style="text-align:center"><div style="width:100px;height:30px;border-bottom:1px solid var(--dp);margin-bottom:4px"></div><div style="font-size:11px;color:var(--mu)">Controller of Examinations</div></div>
+    </div>
+  </div>
+</div>
+<div style="display:flex;gap:.75rem;flex-wrap:wrap">
+  <button class="btn bp" onclick="printHT()">&#128424; Print Hall Ticket</button>
+  <button class="btn bo" onclick="toast('Hall ticket PDF downloaded')">&#8659; Download PDF</button>
+</div>
+</div>
+
+<!-- ==================== PROFILE ==================== -->
+<div class="ps" id="pg-profile">
+<div class="ptit">My Profile</div><p class="psub">Personal details, academic history &amp; account settings</p>
+<div class="g2">
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Personal Details</h3></div>
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--bd)">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:24px;color:var(--g);flex-shrink:0">VS</div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:20px">Vivek S.</div><div style="font-size:13px;color:var(--mu)">Roll: 842030 &middot; B.Tech &middot; Semester 3.2</div></div>
+      </div>
+      <table class="tbl">
+        <tr><td style="color:var(--mu);width:40%">Roll Number</td><td style="font-family:monospace;font-weight:600">842030</td></tr>
+        <tr><td style="color:var(--mu)">Programme</td><td>B.Tech (Bachelor of Technology)</td></tr>
+        <tr><td style="color:var(--mu)">Current Semester</td><td>3.2 (Third Year, Second Sem)</td></tr>
+        <tr><td style="color:var(--mu)">Year of Joining</td><td>2020</td></tr>
+        <tr><td style="color:var(--mu)">Discontinued</td><td>2023 (After Year 2)</td></tr>
+        <tr><td style="color:var(--mu)">Reinstated</td><td>2023 (Rejoined from Year 3)</td></tr>
+        <tr><td style="color:var(--mu)">Semesters Cleared</td><td><span class="pill pg">1.1, 1.2, 2.1, 2.2, 3.1 &#10003;</span></td></tr>
+        <tr><td style="color:var(--mu)">Active Backlogs</td><td><span class="pill pg">None</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="cardh"><h3>Account Security</h3></div>
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:500">Password</div><div style="font-size:12px;color:var(--mu)">Last changed recently</div></div><button class="btn bo bsm" onclick="openM('pw-m')">Change</button></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="cardh"><h3>Academic Summary</h3></div>
+      <div class="srow" style="grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem">
+        <div class="sc" style="padding:1rem"><div class="sv" style="font-size:24px">8.0</div><div class="sl">CGPA (after 3.1)</div></div>
+        <div class="sc g" style="padding:1rem"><div class="sv" style="font-size:24px">5</div><div class="sl">Sems Cleared</div></div>
+      </div>
+      <table class="tbl">
+        <tr><td style="color:var(--mu)">Joined NITW</td><td>2020</td></tr>
+        <tr><td style="color:var(--mu)">Discontinued</td><td>2023</td></tr>
+        <tr><td style="color:var(--mu)">Reinstated</td><td>2023 (3rd Year)</td></tr>
+        <tr><td style="color:var(--mu)">Current Sem</td><td>3.2</td></tr>
+        <tr><td style="color:var(--mu)">Internship</td><td>Deloitte US &#8212; &#8377;50,000/mo</td></tr>
+        <tr><td style="color:var(--mu)">NOC</td><td><span class="pill pg">Obtained &#10003;</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="cardh"><h3>Quick Links</h3></div>
+      <div style="display:flex;flex-direction:column;gap:.5rem">
+        <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem;border-radius:8px;border:1px solid var(--bd);cursor:pointer" onclick="navigate('noc')"><span>&#128196;</span><span style="font-size:13px">View NOC Document</span></div>
+        <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem;border-radius:8px;border:1px solid var(--bd);cursor:pointer" onclick="navigate('internship')"><span>&#127970;</span><span style="font-size:13px">Deloitte Internship Details</span></div>
+        <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem;border-radius:8px;border:1px solid var(--bd);cursor:pointer" onclick="navigate('fees')"><span>&#128179;</span><span style="font-size:13px">Pay Fee &#8212; &#8377;31,000 Due</span></div>
+        <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem;border-radius:8px;border:1px solid var(--bd);cursor:pointer" onclick="navigate('results')"><span>&#128202;</span><span style="font-size:13px">View All Results</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="pw-m" class="mdbg hidden"><div class="mdbx"><button class="mdcl" onclick="closeM('pw-m')">&#10005;</button><div class="mdtit">Change Password</div><div class="fg"><label>Current Password</label><input type="password" placeholder="Enter current password"></div><div class="fg"><label>New Password</label><input type="password" placeholder="Minimum 8 characters"></div><div class="fg"><label>Confirm New Password</label><input type="password" placeholder="Re-enter new password"></div><button class="btn bp" style="width:100%;justify-content:center" onclick="closeM('pw-m');toast('Password changed successfully!')">Update Password</button></div></div>
+</div>
+
+</div></div><!-- end page-body / page-wrapper -->
+</div><!-- end app-shell -->
+<div id="toast" class="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ═══ STUDENT DATA ═══
+const STUDENT = {name:'Vivek S.',roll:'842030',password:'Vivek@2003'};
+
+// Semester results data
+const SEM_RES = {
+  11:{sgpa:7.8,cr:20,cgpa:7.8,subs:[{n:'Engineering Mathematics I',c:'MA101',cr:4,g:'B+',p:7},{n:'Engineering Physics',c:'PH101',cr:3,g:'A',p:8},{n:'Programming in C',c:'CS101',cr:3,g:'A+',p:9},{n:'Engineering Drawing',c:'ME101',cr:2,g:'B+',p:7},{n:'English Communication',c:'HS101',cr:2,g:'A',p:8},{n:'Workshop Practice',c:'ME101L',cr:2,g:'O',p:10},{n:'Physics Lab',c:'PH101L',cr:2,g:'A+',p:9},{n:'C Programming Lab',c:'CS101L',cr:2,g:'O',p:10}]},
+  12:{sgpa:8.0,cr:22,cgpa:7.9,subs:[{n:'Engineering Mathematics II',c:'MA102',cr:4,g:'A',p:8},{n:'Engineering Chemistry',c:'CH101',cr:3,g:'B+',p:7},{n:'Data Structures',c:'CS102',cr:4,g:'A+',p:9},{n:'Digital Electronics',c:'EC101',cr:3,g:'A',p:8},{n:'Engineering Economics',c:'HS102',cr:2,g:'B+',p:7},{n:'Data Structures Lab',c:'CS102L',cr:2,g:'O',p:10},{n:'Chemistry Lab',c:'CH101L',cr:2,g:'A',p:8},{n:'Electronics Lab',c:'EC101L',cr:2,g:'A+',p:9}]},
+  21:{sgpa:7.9,cr:21,cgpa:7.9,subs:[{n:'Discrete Mathematics',c:'MA201',cr:4,g:'A',p:8},{n:'Object Oriented Programming',c:'CS201',cr:4,g:'A+',p:9},{n:'Computer Organization',c:'CS202',cr:3,g:'B+',p:7},{n:'Probability & Statistics',c:'MA202',cr:3,g:'A',p:8},{n:'Environmental Science',c:'ES201',cr:2,g:'O',p:10},{n:'OOP Lab',c:'CS201L',cr:2,g:'A+',p:9},{n:'Numerical Methods',c:'MA203',cr:3,g:'B+',p:7}]},
+  22:{sgpa:8.1,cr:22,cgpa:8.0,subs:[{n:'Algorithm Design & Analysis',c:'CS203',cr:4,g:'A+',p:9},{n:'Database Management Systems',c:'CS204',cr:4,g:'A',p:8},{n:'Computer Networks',c:'CS205',cr:3,g:'B+',p:7},{n:'Software Engineering',c:'CS206',cr:3,g:'A',p:8},{n:'Microprocessors',c:'EC201',cr:3,g:'B+',p:7},{n:'DBMS Lab',c:'CS204L',cr:2,g:'O',p:10},{n:'Networks Lab',c:'CS205L',cr:2,g:'A+',p:9},{n:'Mini Project',c:'CS207',cr:1,g:'O',p:10}]},
+  31:{sgpa:8.2,cr:21,cgpa:8.0,subs:[{n:'Operating Systems',c:'CS301',cr:4,g:'A+',p:9},{n:'Theory of Computation',c:'CS302',cr:3,g:'A',p:8},{n:'Machine Learning',c:'CS303',cr:3,g:'B+',p:7},{n:'Web Technologies',c:'CS304',cr:3,g:'A',p:8},{n:'Professional Ethics',c:'HS301',cr:2,g:'O',p:10},{n:'OS Lab',c:'CS301L',cr:2,g:'A+',p:9},{n:'ML Lab',c:'CS303L',cr:2,g:'A',p:8},{n:'Seminar',c:'CS305',cr:2,g:'O',p:10}]},
+};
+
+const ATT = [
+  {c:'CS301',n:'Data Structures & Algorithms',h:30,p:26,pct:87},
+  {c:'CS302',n:'Database Management Systems',h:28,p:24,pct:86},
+  {c:'CS303',n:'Computer Networks',h:24,p:20,pct:83},
+  {c:'MA301',n:'Discrete Mathematics',h:24,p:19,pct:79},
+  {c:'CS304',n:'Operating Systems',h:24,p:21,pct:88},
+  {c:'CS301L',n:'DSA Lab',h:12,p:11,pct:92},
+];
+
+const NOTICES_DATA = [
+  {id:1,tag:'urgent',tit:'Summer Course & Admission Fee Due — Sem 3.2',dt:'10 Apr 2025',dept:'Academic Section',body:'This is to inform student Roll No. 842030 (Vivek S.) that the Summer Course Fee of ₹25,000 and Admission Fee of ₹6,000 totalling ₹31,000 is due for Semester 3.2 (AY 2024–25). Payment must be made immediately to avoid cancellation of registration. Pay via the Fee Payment portal.'},
+  {id:2,tag:'academic',tit:'Semester 3.2 Classes Commence — Timetable Released',dt:'8 Apr 2025',dept:'All Departments',body:'Semester 3.2 classes have commenced as per the academic calendar. The timetable has been released on the portal. Students are advised to attend all classes and maintain attendance above 75% to be eligible for examinations.'},
+  {id:3,tag:'general',tit:'NOC Approved — Deloitte US Internship',dt:'1 Mar 2025',dept:'Placement Cell',body:'The No Objection Certificate (NOC) for student Vivek S. (Roll: 842030) for the Deloitte US Internship has been approved and issued by the Dean (Academics). The NOC is valid for the duration of the internship. Stipend: ₹50,000/month. Student is permitted to pursue the internship alongside academic responsibilities.'},
+  {id:4,tag:'exam',tit:'Hall Ticket for Sem 3.2 Mid-Semester — Available Now',dt:'5 Apr 2025',dept:'Examination Section',body:'Hall tickets for the Semester 3.2 Mid-Semester Examinations are now available on the portal. Students must download and print their hall tickets and carry them to all examinations along with a valid photo ID. Exams begin 18 April 2025.'},
+];
+
+// ═══ STATE ═══
+let curPg = 'dashboard';
+
+// ═══ AUTH ═══
+function doLogin(){
+  const id = document.getElementById('lid').value.trim();
+  const pw = document.getElementById('lpw').value.trim();
+  const errEl = document.getElementById('login-err');
+  if(id === STUDENT.roll && pw === STUDENT.password){
+    errEl.style.display = 'none';
+    document.getElementById('app-login').style.display = 'none';
+    document.getElementById('app-shell').style.display = 'block';
+    initAtt(); initNotices();
+    navigate('dashboard');
+  } else {
+    errEl.style.display = 'block';
+  }
+}
+function doLogout(){
+  document.getElementById('app-login').style.display='block';
+  document.getElementById('app-shell').style.display='none';
+  document.getElementById('lid').value='';
+  document.getElementById('lpw').value='';
+}
+
+// ═══ NAVIGATION ═══
+function navigate(pg){
+  curPg = pg;
+  document.querySelectorAll('.ps').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('pg-'+pg);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nl').forEach(l=>l.classList.toggle('active', l.dataset.pg===pg));
+  window.scrollTo(0,0);
+}
+
+// ═══ TOAST / MODAL ═══
+function toast(msg, type='ok'){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast' + (type==='err' ? ' err' : '');
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove('show'), 3500);
+}
+function openM(id){document.getElementById(id).classList.remove('hidden')}
+function closeM(id){document.getElementById(id).classList.add('hidden')}
+
+// ═══ RESULTS ═══
+function gcls(g){if(g==='O'||g==='A+')return 'pg';if(g==='A')return 'pb';if(g==='B+'||g==='B')return 'py';return 'pr'}
+function renderSem(n){
+  const d = SEM_RES[n];
+  const names = {11:'1.1',12:'1.2',21:'2.1',22:'2.2',31:'3.1',32:'3.2'};
+  document.getElementById('r-sgpa').textContent = d ? d.sgpa : '—';
+  document.getElementById('r-cr').textContent = d ? d.cr : 'In progress';
+  document.getElementById('r-cgpa').textContent = d ? d.cgpa : 'Awaited';
+  document.getElementById('grade-tit').textContent = 'Grade Sheet — Semester ' + names[n];
+  document.getElementById('sem32-note').classList.toggle('hidden', n !== 32);
+  document.getElementById('grade-card').classList.toggle('hidden', n === 32);
+  document.getElementById('reg-slip-card').classList.toggle('hidden', n !== 32);
+  if(!d) return;
+  let tc=0, tp=0;
+  document.getElementById('grade-body').innerHTML = d.subs.map(s=>{
+    const cp = s.cr * s.p; tc += s.cr; tp += cp;
+    return `<tr><td>${s.n}</td><td style="font-family:monospace;font-size:12px;color:var(--mu)">${s.c}</td><td>${s.cr}</td><td><span class="pill ${gcls(s.g)}">${s.g}</span></td><td>${s.p}</td><td>${cp}</td></tr>`;
+  }).join('');
+  document.getElementById('t-cr').textContent = tc;
+  document.getElementById('t-cp').textContent = tp;
+}
+document.querySelectorAll('#sem-tabs .tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('#sem-tabs .tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  renderSem(+tab.dataset.sem);
+}));
+renderSem(11);
+
+// ═══ ATTENDANCE ═══
+function initAtt(){
+  document.getElementById('att-grid').innerHTML = ATT.map(a=>{
+    const c = a.pct>=85?'ok':a.pct>=75?'wn':'er';
+    const pc = a.pct>=85?'pfg':a.pct>=75?'pfw':'pfr';
+    return `<div class="card" style="margin-bottom:0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem">
+        <div><div style="font-size:14px;font-weight:600">${a.n}</div><span style="font-size:11px;background:var(--cr2);padding:2px 8px;border-radius:4px;font-family:monospace">${a.c}</span></div>
+        <span style="font-family:'Playfair Display',serif;font-size:26px;color:var(--${c})">${a.pct}%</span>
+      </div>
+      <div class="pbg" style="margin:.75rem 0"><div class="pf ${pc}" style="width:${a.pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mu)"><span>Held: ${a.h}</span><span>Present: ${a.p}</span><span>Absent: ${a.h-a.p}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ NOTICES ═══
+const TCLR = {urgent:'var(--er)',academic:'var(--in)',exam:'var(--wn)',general:'var(--ok)'};
+function initNotices(){
+  document.querySelectorAll('.ni-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const id = +el.getAttribute('onclick').match(/\d+/)?.[0];
+    });
+  });
+}
+function showNotice(id){
+  const n = NOTICES_DATA.find(x=>x.id===id);
+  if(!n) return;
+  document.getElementById('notice-detail').innerHTML = `
+    <span style="font-size:11px;font-weight:700;color:${TCLR[n.tag]||'var(--mu)'};letter-spacing:.8px;text-transform:uppercase">● ${n.tag.toUpperCase()}</span>
+    <h2 style="font-family:'Playfair Display',serif;font-size:20px;margin:.5rem 0;line-height:1.3">${n.tit}</h2>
+    <div style="font-size:12px;color:var(--mu);margin-bottom:1rem">📅 ${n.dt} &nbsp;·&nbsp; 👥 ${n.dept}</div>
+    <div style="border-top:1px solid var(--bd);padding-top:1rem;font-size:14px;line-height:1.7">${n.body}</div>
+    <div style="margin-top:1rem;display:flex;gap:.5rem">
+      <button class="btn bo bsm" onclick="toast('Notice downloaded')">⬇ Download</button>
+    </div>`;
+}
+
+// ═══ FEE ═══
+function selPay(el){document.querySelectorAll('.po').forEach(o=>o.classList.remove('sel'));el.classList.add('sel')}
+
+// ═══ HALL TICKET ═══
+function printHT(){
+  const w = window.open('','_blank');
+  const c = document.getElementById('htcard').outerHTML;
+  w.document.write(`<!DOCTYPE html><html><head><title>Hall Ticket - 842030</title><style>body{margin:2rem;font-family:sans-serif}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{background:#f5e9d0;padding:10px 12px;text-align:left;font-size:11px;font-weight:600;border-bottom:1px solid #e2d0b8
